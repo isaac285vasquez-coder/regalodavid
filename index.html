@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feliz cumpleaños, David</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   VARIABLES DE DISEÑO
+   ========================================================= */
+:root{
+  --rosa:#f9c9dc; --rosa-2:#fde4ee; --celeste:#bfe3f7; --celeste-2:#e3f4fc; --lila:#d9c8f2;
+  --blanco:#fffafc; --texto:#6b4a63; --suave:#9a7b92; --acento:#c2689a; --acento2:#8d78c4;
+  --script:'Pinyon Script','Snell Roundhand','Brush Script MT',cursive;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --vidrio:rgba(255,255,255,.58);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:var(--serif);color:var(--texto);font-size:1.15rem;
+  background:linear-gradient(135deg,var(--rosa-2),var(--celeste-2) 50%,#efe6fb 80%,var(--rosa-2));
+  background-size:300% 300%;animation:fondo 20s ease-in-out infinite;
+}
+@keyframes fondo{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+/* auras de color que se mueven despacio */
+body::before,body::after{content:"";position:fixed;width:60vmax;height:60vmax;border-radius:50%;filter:blur(70px);opacity:.45;z-index:0;pointer-events:none}
+body::before{background:radial-gradient(circle,#f9c9dc,transparent 70%);top:-20vmax;left:-15vmax;animation:aura 16s ease-in-out infinite}
+body::after{background:radial-gradient(circle,#bfe3f7,transparent 70%);bottom:-22vmax;right:-15vmax;animation:aura 19s ease-in-out infinite reverse}
+@keyframes aura{50%{transform:translate(8vmax,6vmax) scale(1.12)}}
+
+/* =========================================================
+   PARTÍCULAS DE FONDO (corazones, estrellas, pétalos)
+   ========================================================= */
+#bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.p{position:absolute;bottom:-40px;opacity:0;animation:subir linear infinite;will-change:transform}
+@keyframes subir{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.8}90%{opacity:.6}100%{transform:translate(var(--dx),-110vh) rotate(var(--rot));opacity:0}}
+.star{position:absolute;color:#fff;animation:brillo 4s ease-in-out infinite;text-shadow:0 0 8px #fff,0 0 14px var(--lila)}
+@keyframes brillo{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+
+/* =========================================================
+   PANTALLAS
+   ========================================================= */
+.screen{
+  position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));
+  overflow-y:auto;overflow-x:hidden;text-align:center;
+  opacity:0;visibility:hidden;transform:scale(.97) translateY(14px);
+  transition:opacity .9s ease,transform .9s ease,visibility 0s .9s;
+}
+.screen.active{opacity:1;visibility:visible;transform:none;transition:opacity .9s ease .2s,transform .9s ease .2s,visibility 0s}
+.inner{width:100%;max-width:560px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:1.1rem}
+h1{font-family:var(--script);font-weight:400;font-size:clamp(2.6rem,11vw,4.6rem);line-height:1.15;color:var(--acento);text-shadow:0 2px 18px rgba(255,255,255,.9)}
+h1.m{font-size:clamp(2.2rem,9vw,3.4rem)}
+.de{font-size:1.4rem;font-style:italic;color:var(--suave)}
+.de b{font-family:var(--script);font-weight:400;font-size:2rem;color:var(--acento2);font-style:normal;margin-left:.2rem}
+.vidrio{width:100%;padding:1.4rem 1.2rem;border-radius:28px;background:var(--vidrio);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 40px rgba(194,104,154,.16);display:flex;flex-direction:column;align-items:center;gap:.8rem}
+.vidrio h2{font-family:var(--script);font-weight:400;font-size:2rem;color:#7fb4d6}
+.aviso{font-size:.95rem;color:var(--acento);min-height:1.2em}
+
+/* ---------- Botones ---------- */
+.btn{position:relative;overflow:hidden;cursor:pointer;border:0;font-family:var(--serif);font-weight:600;font-size:1.15rem;letter-spacing:.02em;color:#fff;
+  padding:.95rem 1.9rem;border-radius:999px;background:linear-gradient(120deg,#f4a7c6,#c7a8ec);box-shadow:0 8px 22px rgba(199,120,180,.35);
+  transition:transform .3s ease,box-shadow .3s ease,opacity .6s,visibility .6s}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .7s}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 30px rgba(199,120,180,.45)}
+.btn:hover::after{left:130%}
+.btn:active{transform:scale(.93)}
+.btn.grande{font-size:1.35rem;padding:1.15rem 2.4rem}
+.btn.celeste{background:linear-gradient(120deg,#9fd2ee,#c7a8ec);box-shadow:0 8px 22px rgba(120,170,215,.35)}
+.btn.suave{background:rgba(255,255,255,.85);color:#9a6c8f;box-shadow:0 6px 16px rgba(194,104,154,.15)}
+.btn.pop{animation:pop .45s ease}
+@keyframes pop{40%{transform:scale(.9)}70%{transform:scale(1.08)}}
+.btn:focus-visible,.nav:focus-visible,.dots button:focus-visible{outline:3px solid var(--lila);outline-offset:3px}
+.oculto{opacity:0;visibility:hidden;pointer-events:none}
+.ondas{position:absolute;border-radius:50%;background:rgba(255,255,255,.6);transform:scale(0);animation:onda .6s ease-out forwards;pointer-events:none}
+@keyframes onda{to{transform:scale(4);opacity:0}}
+.shake{animation:vibra .5s ease both}
+@keyframes vibra{0%,100%{transform:translate(0)}15%{transform:translate(-9px,3px) rotate(-3deg)}30%{transform:translate(8px,-4px) rotate(3deg)}45%{transform:translate(-7px,2px) rotate(-2deg)}60%{transform:translate(6px,-3px) rotate(2deg)}80%{transform:translate(-3px,1px)}}
+
+/* ---------- Pantalla de carga ---------- */
+.barra{width:min(80vw,320px);height:12px;border-radius:99px;background:rgba(255,255,255,.7);box-shadow:inset 0 2px 5px rgba(194,104,154,.2);overflow:hidden}
+.barra i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#f4a7c6,#c7a8ec,#9fd2ee)}
+.latido{font-size:3.2rem;animation:latido 1.1s ease-in-out infinite}
+@keyframes latido{0%,100%{transform:scale(1)}30%{transform:scale(1.22)}60%{transform:scale(.95)}}
+
+/* ---------- Música ---------- */
+.eq{display:flex;gap:4px;height:22px;align-items:flex-end;opacity:.35;transition:opacity .4s}
+.eq i{width:4px;height:100%;border-radius:3px;background:linear-gradient(var(--lila),var(--rosa));transform:scaleY(.25);transform-origin:bottom}
+body.sonando .eq{opacity:1}
+body.sonando .eq i{animation:eq .9s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.15s!important}.eq i:nth-child(3){animation-delay:.3s!important}.eq i:nth-child(4){animation-delay:.45s!important}.eq i:nth-child(5){animation-delay:.6s!important}
+@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+
+/* ---------- Sobre ---------- */
+.sobre-wrap{perspective:1100px;margin:2.4rem 0 1rem}
+.sobre{position:relative;width:min(84vw,360px);aspect-ratio:3/2;cursor:pointer;animation:flota 4s ease-in-out infinite;filter:drop-shadow(0 18px 24px rgba(194,104,154,.28))}
+.sobre.abierto{animation:none}
+@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.sobre>div{position:absolute;inset:0;border-radius:6px}
+.s-back{background:linear-gradient(160deg,#f6b6cf,#e9a3c4);z-index:1}
+.s-carta{inset:7% 6% auto 6%!important;height:86%;z-index:2;background:var(--blanco);display:flex;align-items:center;justify-content:center;font-family:var(--script);font-size:1.9rem;color:var(--acento);box-shadow:0 2px 8px rgba(0,0,0,.08);transition:transform 1.8s cubic-bezier(.45,.05,.25,1) 1s}
+.s-front{z-index:3;background:linear-gradient(160deg,#fbd3e3,#f3b0cc);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.s-flap{inset:0 0 auto 0!important;height:56%;z-index:4;transform-origin:top center;background:linear-gradient(180deg,#f19fc0,#f7bdd4);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform 1.4s cubic-bezier(.45,.05,.25,1),z-index 0s .7s}
+.sello{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:5;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;background:radial-gradient(circle at 35% 30%,#e0cff8,#a98bd8);box-shadow:0 4px 10px rgba(120,80,170,.4);transition:opacity .5s,transform .5s}
+.sobre.abierto .sello{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+.sobre.abierto .s-flap{transform:rotateX(180deg);z-index:1}
+.sobre.abierto .s-carta{transform:translateY(-62%)}
+.hint{font-style:italic;color:var(--suave);animation:pulso 2s ease-in-out infinite}
+@keyframes pulso{50%{opacity:.45}}
+
+/* ---------- Carta ---------- */
+.carta{width:100%;max-width:560px;padding:2rem 1.6rem 1.8rem;border-radius:26px;text-align:left;background:linear-gradient(180deg,#fffdfe,#fff6fa);border:2px solid rgba(217,200,242,.7);box-shadow:0 24px 60px rgba(194,104,154,.25),0 0 0 8px rgba(255,255,255,.5);min-height:300px;position:relative}
+.carta::before{content:"♡";position:absolute;top:12px;right:18px;font-size:1.4rem;color:var(--lila)}
+#texto{font-size:clamp(1.12rem,4.2vw,1.32rem);line-height:1.75;white-space:pre-wrap;min-height:230px;color:#5e4157}
+.cur{display:inline-block;width:2px;height:1.1em;background:var(--acento);vertical-align:-.15em;margin-left:1px;animation:parp 1s steps(1) infinite}
+@keyframes parp{50%{opacity:0}}
+.firma{font-family:var(--script);font-size:2.2rem;color:var(--acento2);text-align:right;margin-top:.6rem;opacity:0;transition:opacity 1.2s}
+.firma.ver{opacity:1}
+
+/* ---------- Carrusel ---------- */
+.carrusel{position:relative;width:100%;max-width:640px;height:min(58vh,420px);perspective:1200px;touch-action:pan-y;user-select:none}
+.slide{position:absolute;top:0;left:50%;width:min(66vw,300px);height:100%;margin-left:calc(min(66vw,300px)/-2);transition:transform .7s cubic-bezier(.3,.7,.2,1),opacity .7s,filter .7s}
+.marco{width:100%;height:100%;padding:10px 10px 52px;background:#fff;border-radius:18px;box-shadow:0 18px 40px rgba(150,100,170,.28);position:relative;overflow:hidden}
+.marco img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block;pointer-events:none}
+.ph{width:100%;height:100%;border-radius:10px;display:none;place-items:center;font-size:3rem;background:linear-gradient(150deg,var(--rosa),var(--celeste) 60%,var(--lila))}
+.sinfoto img{display:none}.sinfoto .ph{display:grid}
+.pie{position:absolute;left:8px;right:8px;bottom:8px;text-align:center;font-family:var(--script);font-size:1.3rem;line-height:1.15;color:var(--acento)}
+.nav{position:absolute;top:50%;z-index:50;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;background:rgba(255,255,255,.85);color:var(--acento);font-size:1.4rem;box-shadow:0 6px 16px rgba(194,104,154,.25);transition:transform .25s,background .25s;transform:translateY(-50%)}
+.nav:hover{background:#fff;transform:translateY(-50%) scale(1.12)}.nav:active{transform:translateY(-50%) scale(.92)}
+.nav.prev{left:0}.nav.next{right:0}
+.dots{display:flex;gap:9px;justify-content:center}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:var(--rosa);cursor:pointer;transition:all .35s;padding:0}
+.dots button.on{width:28px;border-radius:6px;background:linear-gradient(90deg,#f4a7c6,#c7a8ec)}
+
+/* ---------- Calendario (febrero 2026) ---------- */
+.cal{width:100%;gap:.5rem;padding:1.3rem clamp(.7rem,3.5vw,1.4rem) 1.2rem}
+.cal-sem,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(3px,1.4vw,8px);width:100%}
+.cal-sem{margin-top:.3rem}
+.cal-sem span{font-style:italic;font-size:clamp(.85rem,3.3vw,1.05rem);color:var(--acento2);padding-bottom:.35rem;border-bottom:1px solid rgba(217,200,242,.7)}
+.cal-grid{margin-top:.2rem}
+.dia{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;font-size:clamp(1.05rem,4.4vw,1.4rem);font-weight:600;color:var(--texto);font-variant-numeric:tabular-nums;position:relative}
+.dia.fin{color:var(--suave)}
+.dia.especial{color:#fff;font-size:clamp(1.2rem,5vw,1.6rem);background:radial-gradient(circle at 35% 30%,#ffc1da,#f4a7c6 55%,#c7a8ec);animation:latidoDia 2.4s ease-in-out infinite;z-index:1}
+.dia.especial::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(244,167,198,.7);animation:anilloDia 2.4s ease-out infinite}
+@keyframes latidoDia{0%,100%{transform:scale(1);box-shadow:0 4px 14px rgba(244,167,198,.5)}35%{transform:scale(1.14);box-shadow:0 6px 26px rgba(244,167,198,.95),0 0 18px rgba(199,168,236,.8)}60%{transform:scale(.99)}}
+@keyframes anilloDia{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.55);opacity:0}}
+.cal-nota{font-style:italic;font-size:clamp(1.1rem,4.4vw,1.35rem);line-height:1.5;color:var(--acento);margin-top:.7rem}
+
+/* ---------- Secretos ---------- */
+.secreto{min-height:150px;display:grid;place-items:center;font-size:clamp(1.25rem,5vw,1.55rem);line-height:1.5;font-style:italic;color:#5e4157}
+.secreto.nuevo{animation:aparece .8s ease}
+@keyframes aparece{from{opacity:0;transform:translateY(14px) scale(.96);filter:blur(4px)}}
+
+/* ---------- Pastel ---------- */
+.pastel{position:relative;width:250px;height:250px;cursor:pointer;margin:1rem 0 .4rem;transition:transform .5s,opacity .5s}
+.pastel:active{transform:scale(.96)}
+.c{position:absolute;left:50%;transform:translateX(-50%);border-radius:18px 18px 12px 12px;box-shadow:0 8px 18px rgba(194,104,154,.25)}
+.c::before{content:"";position:absolute;top:0;left:0;right:0;height:20px;border-radius:18px 18px 40% 40%;background:#fff;opacity:.9}
+.c1{bottom:18px;width:250px;height:70px;background:linear-gradient(#f9c9dc,#f2a9c7)}
+.c2{bottom:80px;width:200px;height:62px;background:linear-gradient(#cfe9f8,#a9d6ef)}
+.c3{bottom:134px;width:150px;height:54px;background:linear-gradient(#e4d7f7,#cbb4ee)}
+.plato{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:290px;height:20px;border-radius:50%;background:linear-gradient(#fff,#efe4f6);box-shadow:0 8px 16px rgba(150,100,170,.25)}
+.velas{position:absolute;bottom:182px;left:50%;transform:translateX(-50%);width:110px;display:flex;justify-content:space-between;z-index:2}
+.vela{position:relative;width:8px;height:34px;border-radius:3px;background:repeating-linear-gradient(135deg,#fff 0 6px,#f4a7c6 6px 12px)}
+.llama{position:absolute;left:50%;top:-20px;width:13px;height:21px;margin-left:-6.5px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff6c4,#ffd36e 55%,#ffa8c5);box-shadow:0 0 14px 5px rgba(255,214,120,.7);transform-origin:bottom;animation:llama .35s ease-in-out infinite alternate;transition:opacity .5s,transform .5s}
+@keyframes llama{from{transform:rotate(-5deg) scaleY(1)}to{transform:rotate(5deg) scaleY(1.12)}}
+.apagado .llama{opacity:0;transform:scale(0);animation:none}
+.spk{position:absolute;font-size:1.1rem;animation:brillo 2.2s ease-in-out infinite}
+.pastel.boom{animation:boom .8s ease-in forwards}
+@keyframes boom{40%{transform:scale(1.25) rotate(-4deg)}100%{transform:scale(2.2);opacity:0}}
+.pastel.vuelve{animation:vuelve .9s ease both}
+@keyframes vuelve{from{transform:scale(.2);opacity:0}}
+
+/* ---------- Final / sorpresa ---------- */
+.foto-grande{width:min(86vw,420px);aspect-ratio:4/5;border-radius:26px;padding:10px;background:#fff;box-shadow:0 22px 55px rgba(150,100,170,.35);overflow:hidden;position:relative}
+.foto-grande img{width:100%;height:100%;object-fit:cover;border-radius:18px;display:block}
+.foto-grande.zoom img{animation:zoom 14s ease-out forwards}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.18)}}
+.foto-grande.sinfoto img{display:none}.foto-grande.sinfoto .ph{display:grid;height:100%}
+.escrito{font-size:clamp(1.15rem,4.6vw,1.45rem);line-height:1.6;max-width:440px}
+.escrito em{font-family:var(--script);font-size:2.2rem;color:var(--acento);font-style:normal}
+
+/* ---------- Mensaje flotante ---------- */
+#toast{position:fixed;left:50%;top:50%;z-index:30;width:min(88vw,420px);transform:translate(-50%,-50%) scale(.85);padding:1.3rem 1.4rem;border-radius:26px;text-align:center;
+  font-size:1.3rem;line-height:1.5;color:#5e4157;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 20px 60px rgba(194,104,154,.35);opacity:0;visibility:hidden;pointer-events:none;transition:all .5s cubic-bezier(.3,1.4,.5,1)}
+#toast.ver{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+
+@media (max-width:480px){.nav{width:40px;height:40px}.sello{width:38px;height:38px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div id="bg" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="toast" role="status" aria-live="polite"></div>
+<audio id="song" src="cancion.mp3" loop preload="auto"></audio>
+
+<!-- CARGA -->
+<section class="screen active" id="sl">
+  <div class="inner">
+    <div class="latido">❤️</div>
+    <h1 class="m" style="font-size:clamp(1.9rem,7.5vw,2.8rem)">Preparando una pequeña sorpresa para ti mi amor...</h1>
+    <div class="barra"><i id="carga"></i></div>
+  </div>
+</section>
+
+<!-- PANTALLA 1 -->
+<section class="screen" id="s1">
+  <div class="inner">
+    <h1>🎉 Feliz cumpleaños, Mi niño ❤️</h1>
+    <p class="de">De: <b>Isaac</b></p>
+    <div class="vidrio">
+      <h2>🎵 Nuestra canción</h2>
+      <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <button class="btn celeste" id="play">▶ Reproducir canción</button>
+      <p class="aviso" id="aviso" role="status"></p>
+    </div>
+    <button class="btn grande" id="abrir">🎁 Abrir mi regalo</button>
+  </div>
+</section>
+
+<!-- PANTALLA 2 -->
+<section class="screen" id="s2">
+  <div class="inner">
+    <h1 class="m">Tengo algo para ti</h1>
+    <div class="sobre-wrap">
+      <div class="sobre" id="sobre" role="button" tabindex="0" aria-label="Abrir el sobre">
+        <div class="s-back"></div><div class="s-carta">Para Mi Pastelito 💌</div><div class="s-front"></div><div class="s-flap"></div><div class="sello">💜</div>
+      </div>
+    </div>
+    <p class="hint" id="hint">Toca el sobre para abrirlo</p>
+  </div>
+</section>
+
+<!-- PANTALLA 3 -->
+<section class="screen" id="s3">
+  <div class="inner">
+    <div class="carta" id="carta"><div id="texto"></div><div class="firma" id="firma">Isaac 💙</div></div>
+    <button class="btn oculto" id="b3">📸 Ver fotos</button>
+  </div>
+</section>
+
+<!-- PANTALLA 4 -->
+<section class="screen" id="s4">
+  <div class="inner" style="max-width:700px">
+    <h1 class="m">Fotitos</h1>
+    <div class="carrusel" id="carrusel">
+      <button class="nav prev" id="prev" aria-label="Foto anterior">‹</button>
+      <button class="nav next" id="next" aria-label="Foto siguiente">›</button>
+    </div>
+    <div class="dots" id="dots"></div>
+    <button class="btn" id="b4">⏳ Continuar</button>
+  </div>
+</section>
+
+<!-- PANTALLA 5 -->
+<section class="screen" id="s5">
+  <div class="inner" style="padding-top:40px;">
+    <h1 class="m">Nuestro día especial ❤️</h1>
+    <div class="vidrio cal">
+      <h2>Febrero 2026</h2>
+      <div class="cal-sem" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+      <div class="cal-grid" id="calGrid" role="grid" aria-label="Calendario de febrero de 2026"></div>
+      <p class="cal-nota">El día en que comenzó nuestra historia. ❤️</p>
+    </div>
+    <button class="btn" id="b5">💌 Continuar</button>
+  </div>
+</section>
+
+<!-- PANTALLA 6 -->
+<section class="screen" id="s6">
+  <div class="inner">
+    <h1 class="m">Un secreto para ti</h1>
+    <div class="vidrio"><div class="secreto" id="secreto">Toca el botón y descubre lo que pienso de ti.</div></div>
+    <button class="btn grande" id="secBtn">💖 Descubre un secreto</button>
+    <button class="btn suave" id="b6">🎂 Ir a tu pastel</button>
+  </div>
+</section>
+
+<!-- PANTALLA 7 -->
+<section class="screen" id="s7">
+  <div class="inner">
+    <h1 class="m">Tu pastel, Amor</h1>
+    <div class="pastel" id="pastel" role="button" tabindex="0" aria-label="Tocar el pastel">
+      <div class="velas" id="velas"><div class="vela"><i class="llama"></i></div><div class="vela"><i class="llama"></i></div><div class="vela"><i class="llama"></i></div><div class="vela"><i class="llama"></i></div></div>
+      <div class="c c3"></div><div class="c c2"></div><div class="c c1"></div><div class="plato"></div>
+      <span class="spk" style="left:2%;top:30%">✨</span><span class="spk" style="right:2%;top:18%;animation-delay:.7s">✨</span><span class="spk" style="left:14%;top:2%;animation-delay:1.3s">⭐</span><span class="spk" style="right:12%;top:50%;animation-delay:.4s">✨</span>
+    </div>
+    <p class="hint" id="hint7">Toca el pastel para apagar las velitas</p>
+    <button class="btn oculto" id="b7">💝 Continuar</button>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="screen" id="s8">
+  <div class="inner">
+    <div class="foto-grande" id="fotoFinal"><img alt="David e Isaac" src=""><div class="ph">💞</div></div>
+    <p class="escrito"><em>Gracias por existir.</em><br>Espero que este sea el primero de muchos cumpleaños que pueda celebrar contigo.<br>Te amo muchísimo. ❤️</p>
+    <button class="btn" id="b8">💖 Una última sorpresa</button>
+  </div>
+</section>
+
+<!-- SORPRESA -->
+<section class="screen" id="s9">
+  <div class="inner">
+    <div class="foto-grande" id="fotoSecreta"><img alt="David e Isaac" src=""><div class="ph">💞</div></div>
+    <p class="escrito" style="font-style:italic">Si pudiera elegir de nuevo, volvería a escogerte a ti una y mil veces. Feliz cumpleaños, mi amor. ❤️</p>
+    <button class="btn suave" id="b9">↺ Volver al inicio</button>
+  </div>
+</section>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN (todo lo que puedes modificar está aquí)
+   ========================================================= */
+const FOTO_FINAL   = 'nosotros.jpg';                // ← foto grande de los dos
+const FOTO_SORPRESA= 'hijos.jpg';                // ← foto de la última sorpresa
+const CLICS_REGALO = 20;                                // clics para el regalo explosivo
+const CLICS_PASTEL = 15;                                // toques para el pastel explosivo
+
+const CARTA = `Mi querido David,
+
+Hoy es tu día y quería regalarte algo hecho con todo mi cariño.
+
+Gracias por cada risa, por cada abrazo y por hacerme sentir tan feliz a tu lado. Eres una de las mejores cosas que me ha pasado.
+
+Deseo que este nuevo año de vida te llene de salud, sueños cumplidos y momentos hermosos, y ojalá yo pueda estar a tu lado para vivirlos todos.
+
+Te quiero más de lo que las palabras pueden decir.
+
+Feliz cumpleaños, mi amor.`;
+
+const FOTOS = [
+  {src:'foto1.jpg', texto:'Tu loquito'},
+  {src:'foto2.jpg', texto:'Eres mi lugar seguro'},
+  {src:'foto3.jpg', texto:'Nosotros'},
+  {src:'foto4.jpg', texto:'Axel'},
+  {src:'foto5.jpg', texto:'Mateo'}
+];
+
+const FRASES = [
+ "Contigo hasta el silencio se siente bonito.","Eres mi persona favorita en todo el mundo.","Tu sonrisa arregla hasta mis peores días.",
+ "Me encanta quién soy cuando estoy contigo.","Si me dieran a elegir otra vez, te elegiría a ti.","Eres mi casa, estés donde estés.",
+ "Cada día a tu lado es mi día favorito.","Tus abrazos son mi lugar seguro.","Contigo aprendí que el amor puede ser tranquilo y bonito.",
+ "No necesito un cuento de hadas, te tengo a ti.","Eres lo mejor que no estaba buscando.","Pienso en ti más veces de las que imaginas.",
+ "Tu risa es mi canción preferida.","Gracias por ser paciente, tierno y real conmigo.","Contigo todo se vuelve más fácil.",
+ "Eres mi calma en medio del ruido.","Me haces querer ser mejor persona.","Aunque pase el tiempo, mi corazón sigue eligiéndote.",
+ "Hasta lo simple se vuelve especial a tu lado.","Eres mi sueño favorito, pero despierto.","Me gusta cómo me miras cuando crees que no me doy cuenta.",
+ "Tengo suerte de que existas.","Tus ojos tienen un brillo que me desarma.","Me encanta imaginar nuestro futuro juntos.",
+ "Eres mi mejor casualidad.","Contigo el mundo se ve más bonito.","Cada recuerdo contigo lo guardo como un tesoro.",
+ "Eres mi razón para sonreír sin motivo.","No hay distancia que me quite las ganas de ti.","Quiero muchos más años de risas contigo.",
+ "Eres mi lugar feliz.","Contigo entendí lo que significa sentirse en paz.","Gracias por quedarte, incluso en mis días difíciles.",
+ "Si el amor tuviera nombre, sería el tuyo.","Me enamoro de ti un poquito más cada mañana.","Eres mi aventura favorita.",
+ "Tu mano en la mía lo cambia todo.","Con un mensaje tuyo se me ilumina el día.","Me encanta ser tu persona.",
+ "Eres el mejor capítulo de mi historia.","Estar contigo es mi plan favorito.","Hasta tus defectos me parecen adorables.",
+ "Mi corazón te reconoció desde el primer momento.","Eres mi alegría de todos los días.","Contigo quiero todos los \"para siempre\" que existan.",
+ "Siempre vas a tener un lugar en mi corazón, el más grande.","Eres mi mejor amigo y mi gran amor.","Gracias por hacerme tan feliz.",
+ "Podría pasar horas mirándote y no me aburriría.","Cada latido mío dice tu nombre.","Contigo todo lo bonito tiene más sentido.",
+ "Te amo hoy, mañana y siempre.","Feliz cumpleaños, David: eres mi mayor regalo."
+];
+
+/* =========================================================
+   UTILIDADES
+   ========================================================= */
+const $ = id => document.getElementById(id);
+const rnd = (a,b)=>a+Math.random()*(b-a);
+const PASTEL = ['#f9a8c9','#9fd2ee','#c7a8ec','#ffd6e7','#fff1a8','#b9f0d8','#ffffff'];
+const esperar = ms => new Promise(r=>setTimeout(r,ms));
+
+/* Mensaje flotante temporal */
+let toastT;
+function aviso(txt,ms=3000){
+  const t=$('toast'); t.textContent=txt; t.classList.add('ver');
+  clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('ver'),ms);
+}
+/* Efecto de onda al tocar cualquier botón */
+document.addEventListener('pointerdown',e=>{
+  const b=e.target.closest('.btn'); if(!b) return;
+  const r=b.getBoundingClientRect(), s=Math.max(r.width,r.height)/2;
+  const o=document.createElement('span'); o.className='ondas';
+  o.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;
+  b.appendChild(o); setTimeout(()=>o.remove(),650);
+  b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+});
+
+/* =========================================================
+   FONDO: corazones, estrellas, pétalos
+   ========================================================= */
+(function(){
+  const bg=$('bg'), sim=['❤','♥','🌸','✦','✧','💗','⋆','🌷'], cols=['#f4a7c6','#9fd2ee','#c7a8ec','#fff','#f9c9dc'];
+  const n=innerWidth<600?20:36;
+  for(let i=0;i<n;i++){
+    const e=document.createElement('span'); e.className='p';
+    e.textContent=sim[Math.floor(Math.random()*sim.length)];
+    e.style.cssText=`left:${rnd(0,100)}%;font-size:${rnd(10,26)}px;color:${cols[i%cols.length]};animation-duration:${rnd(11,25)}s;animation-delay:${-rnd(0,22)}s;--dx:${rnd(-60,60)}px;--rot:${rnd(-180,180)}deg`;
+    bg.appendChild(e);
+  }
+  for(let i=0;i<18;i++){
+    const s=document.createElement('span'); s.className='star'; s.textContent='✦';
+    s.style.cssText=`left:${rnd(0,100)}%;top:${rnd(0,100)}%;font-size:${rnd(8,18)}px;animation-delay:${-rnd(0,4)}s;animation-duration:${rnd(3,6)}s`;
+    bg.appendChild(s);
+  }
+})();
+
+/* =========================================================
+   MOTOR DE PARTÍCULAS (confeti, explosiones, fuegos, lluvia)
+   ========================================================= */
+const cv=$('fx'), ctx=cv.getContext('2d'); let W=0,H=0,parts=[],corriendo=false;
+function ajustar(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',ajustar); ajustar();
+function add(p){parts.push(Object.assign({vx:0,vy:0,g:.12,life:90,max:90,size:8,rot:0,vr:0,drag:1,color:'#f9a8c9',emoji:null,forma:'rect'},p));
+  if(!corriendo){corriendo=true;requestAnimationFrame(tick)}}
+function tick(){
+  ctx.clearRect(0,0,W,H);
+  parts=parts.filter(p=>p.life>0&&p.y<H+40);
+  for(const p of parts){
+    p.vx*=p.drag;p.vy*=p.drag;p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.life--;
+    ctx.save();ctx.globalAlpha=Math.max(0,Math.min(1,p.life/(p.max*.4)));ctx.translate(p.x,p.y);ctx.rotate(p.rot);
+    if(p.emoji){ctx.font=p.size+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(p.emoji,0,0)}
+    else{ctx.fillStyle=p.color;ctx.shadowColor=p.color;ctx.shadowBlur=p.forma==='dot'?8:0;
+      if(p.forma==='dot'){ctx.beginPath();ctx.arc(0,0,p.size/2,0,6.3);ctx.fill()}else ctx.fillRect(-p.size/2,-p.size/3,p.size,p.size*.6)}
+    ctx.restore();
+  }
+  if(parts.length)requestAnimationFrame(tick);else{corriendo=false;ctx.clearRect(0,0,W,H)}
+}
+/* Confeti de colores pastel */
+function confeti(x,y,n=70){for(let i=0;i<n;i++){const a=rnd(-Math.PI,0),v=rnd(4,11);
+  add({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.22,drag:.985,life:rnd(90,150),max:120,size:rnd(6,11),rot:rnd(0,6),vr:rnd(-.3,.3),color:PASTEL[i%PASTEL.length]})}}
+/* Explosión de emojis */
+function explosion(x,y,lista,n=26){for(let i=0;i<n;i++){const a=rnd(0,6.28),v=rnd(3,10);
+  add({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,g:.2,drag:.985,life:rnd(70,120),max:100,size:rnd(18,34),rot:rnd(0,6),vr:rnd(-.2,.2),emoji:lista[i%lista.length]})}}
+/* Fuego artificial pastel */
+function fuego(x,y){const c=[PASTEL[Math.floor(rnd(0,6))],PASTEL[Math.floor(rnd(0,6))]];
+  for(let i=0;i<48;i++){const a=i/48*6.283,v=rnd(2,5.5);
+  add({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.05,drag:.97,life:rnd(55,85),max:70,size:rnd(3,6),forma:'dot',color:c[i%2]})}}
+/* Lluvia de corazones y estrellas */
+function lluvia(){add({x:rnd(0,W),y:-20,vx:rnd(-.5,.5),vy:rnd(1.5,3.2),g:0,life:600,max:600,size:rnd(14,28),rot:rnd(-.4,.4),vr:rnd(-.02,.02),emoji:['❤️','🩷','💖','✨','⭐','🌸'][Math.floor(rnd(0,6))]})}
+const centro = el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+
+/* =========================================================
+   NAVEGACIÓN ENTRE PANTALLAS
+   ========================================================= */
+let intervaloFinal=null;
+function ir(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));
+  $(id).scrollTop=0;
+  clearInterval(intervaloFinal);
+  if(id==='s8'){            // Final: lluvia + confeti + fuegos artificiales
+    cargarFoto($('fotoFinal'),FOTO_FINAL);
+    confeti(W/2,H*.6,120);
+    let t=0;
+    intervaloFinal=setInterval(()=>{lluvia();if(++t%12===0)fuego(rnd(W*.15,W*.85),rnd(H*.12,H*.45))},180);
+    setTimeout(()=>fuego(W*.3,H*.25),500);setTimeout(()=>fuego(W*.7,H*.2),1100);
+  }
+  if(id==='s9'){cargarFoto($('fotoSecreta'),FOTO_SORPRESA,true);confeti(W/2,H*.5,90);for(let i=0;i<4;i++)setTimeout(()=>fuego(rnd(W*.2,W*.8),rnd(H*.15,H*.4)),i*500)}
+}
+function cargarFoto(box,src,zoom){
+  const img=box.querySelector('img'); box.classList.remove('sinfoto','zoom');
+  img.onerror=()=>box.classList.add('sinfoto'); img.src=src;
+  if(zoom){void box.offsetWidth;box.classList.add('zoom')}
+}
+
+/* =========================================================
+   CARGA INICIAL
+   ========================================================= */
+(function(){
+  const barra=$('carga'), t0=performance.now(), dur=3600;
+  (function paso(t){const p=Math.min(1,(t-t0)/dur);barra.style.width=(p*100)+'%';
+    if(p<1)requestAnimationFrame(paso);else setTimeout(()=>ir('s1'),400)})(t0);
+})();
+
+/* =========================================================
+   MÚSICA (un único <audio>: no se detiene al cambiar de pantalla)
+   ========================================================= */
+async function tocar() {
+    try {
+        await song.play();
+        $('aviso').textContent = '';
+    } catch (e) {
+        console.error(e);
+        $('aviso').textContent = 'Error al reproducir la canción.';
+    }
+    estadoMusica();
+}
+song.addEventListener('error', () => {
+    console.error("MediaError:", song.error);
+    $('aviso').textContent = 'Error del archivo de audio.';
+});
+
+/* =========================================================
+   PANTALLA 1 + EASTER EGG: REGALO EXPLOSIVO
+   Cada clic reinicia una espera de 1,3 s; si nadie vuelve a
+   tocar, se avanza. Más de CLICS_REGALO clics seguidos = explota.
+   ========================================================= */
+const bAbrir=$('abrir'); let clicsRegalo=0, esperaRegalo=null, explotando=false;
+bAbrir.addEventListener('click',()=>{
+  if(explotando) return;
+  clicsRegalo++;
+  bAbrir.classList.remove('shake');void bAbrir.offsetWidth;bAbrir.classList.add('shake');
+  clearTimeout(esperaRegalo);
+  if(clicsRegalo>CLICS_REGALO){explotarRegalo();return}
+  esperaRegalo=setTimeout(()=>{
+    clicsRegalo=0; if(song.paused&&!pausadaPorUsuario)tocar(); ir('s2');
+  },1300);
+});
+async function explotarRegalo(){
+  explotando=true;clicsRegalo=0;
+  try{const b=new Audio('boom.mp3');b.play().catch(()=>{})}catch(e){}
+  const [x,y]=centro(bAbrir);
+  document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),550);
+  confeti(x,y,110);explosion(x,y,['🩷','✨','⭐','💥','💖','🌸'],34);
+  for(let i=0;i<24;i++)add({x,y,vx:rnd(-8,8),vy:rnd(-9,3),g:.15,life:80,max:80,size:rnd(4,9),forma:'dot',color:PASTEL[i%PASTEL.length]});
+  bAbrir.classList.add('oculto');
+  aviso('😂 ¡Ya, ya! Ten paciencia... el regalo se abre con amor, no a golpes. ❤️',3000);
+  await esperar(3000);
+  bAbrir.classList.remove('oculto','shake');explotando=false;
+}
+
+/* =========================================================
+   PANTALLA 2: SOBRE
+   ========================================================= */
+const sobre=$('sobre'); let sobreAbierto=false;
+function abrirSobre(){
+  if(sobreAbierto)return;sobreAbierto=true;
+  sobre.classList.add('abierto');$('hint').style.visibility='hidden';
+  setTimeout(()=>{ir('s3');escribirCarta()},3600);
+}
+sobre.onclick=abrirSobre;
+sobre.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrirSobre()}};
+
+/* =========================================================
+   PANTALLA 3: CARTA CON EFECTO DE ESCRITURA
+   ========================================================= */
+let escribiendo=false, saltar=false;
+async function escribirCarta(){
+  if(escribiendo)return;escribiendo=true;
+  const box=$('texto');let out='';await esperar(1100);
+  for(const ch of CARTA){
+    out+=ch;box.innerHTML=out.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'<span class="cur"></span>';
+    if(saltar)break;
+    await esperar(/[.,!?]/.test(ch)?210:ch==='\n'?140:32);
+  }
+  box.textContent=CARTA;$('firma').classList.add('ver');$('b3').classList.remove('oculto');
+}
+$('carta').onclick=()=>{saltar=true};
+$('b3').onclick=()=>ir('s4');
+
+/* =========================================================
+   PANTALLA 4: CARRUSEL (coverflow, botones, puntos, deslizar)
+   ========================================================= */
+const car=$('carrusel'), dotsBox=$('dots'); let idx=0, auto, movido=false, x0=null;
+const slides=FOTOS.map((f,i)=>{
+  const s=document.createElement('div');s.className='slide';
+  s.innerHTML=`<div class="marco"><img alt="${f.texto}" src="${f.src}" draggable="false"><div class="ph">💞</div><div class="pie">${f.texto}</div></div>`;
+  const m=s.firstChild;s.querySelector('img').onerror=()=>m.classList.add('sinfoto');
+  s.onclick=()=>{if(!movido)mostrar(i)};car.appendChild(s);
+  const d=document.createElement('button');d.setAttribute('aria-label','Foto '+(i+1));d.onclick=()=>{mostrar(i);reiniciar()};dotsBox.appendChild(d);
+  return s;
+});
+function mostrar(n){
+  idx=(n+slides.length)%slides.length;
+  slides.forEach((s,i)=>{
+    let d=i-idx;const h=slides.length/2;if(d>h)d-=slides.length;if(d<-h)d+=slides.length;const a=Math.abs(d);
+    s.style.transform=`translateX(${d*58}%) translateZ(${-a*120}px) rotateY(${-d*18}deg) scale(${1-a*.08})`;
+    s.style.opacity=a>2?0:1-a*.28;s.style.zIndex=10-a;s.style.pointerEvents=a>2?'none':'auto';
+  });
+  [...dotsBox.children].forEach((d,i)=>d.classList.toggle('on',i===idx));
+}
+function reiniciar(){clearInterval(auto);auto=setInterval(()=>mostrar(idx+1),4500)}
+$('prev').onclick=()=>{mostrar(idx-1);reiniciar()};$('next').onclick=()=>{mostrar(idx+1);reiniciar()};
+document.addEventListener('keydown',e=>{if(!$('s4').classList.contains('active'))return;
+  if(e.key==='ArrowLeft'){mostrar(idx-1);reiniciar()}if(e.key==='ArrowRight'){mostrar(idx+1);reiniciar()}});
+car.addEventListener('pointerdown',e=>{x0=e.clientX;movido=false});
+car.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;
+  if(Math.abs(dx)>40){movido=true;mostrar(idx+(dx<0?1:-1));reiniciar();setTimeout(()=>movido=false,60)}});
+car.addEventListener('pointercancel',()=>x0=null);
+mostrar(0);reiniciar();
+$('b4').onclick=()=>ir('s5');
+
+/* =========================================================
+   PANTALLA 5: CALENDARIO DE FEBRERO 2026 (solo el 12 resaltado)
+   Semana de lunes a domingo.
+   ========================================================= */
+(function(){
+  const grid=$('calGrid'), anio=2026, mes=1;                       // mes 1 = febrero
+  const vacios=(new Date(anio,mes,1).getDay()+6)%7;                 // huecos antes del día 1
+  const total=new Date(anio,mes+1,0).getDate();                     // 28 días
+  for(let i=0;i<vacios;i++)grid.appendChild(document.createElement('span'));
+  for(let d=1;d<=total;d++){
+    const c=document.createElement('span');c.className='dia';c.textContent=d;
+    const sem=(vacios+d-1)%7; if(sem>=5)c.classList.add('fin');
+    if(d===12){c.classList.add('especial');c.setAttribute('aria-label','12 de febrero de 2026, nuestro día especial')}
+    grid.appendChild(c);
+  }
+})();
+$('b5').onclick=()=>ir('s6');
+
+/* =========================================================
+   PANTALLA 6: 50+ SECRETOS SIN REPETIR HASTA TERMINAR
+   ========================================================= */
+let bolsa=[];
+function siguienteFrase(){
+  if(!bolsa.length){bolsa=FRASES.map((_,i)=>i);
+    for(let i=bolsa.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bolsa[i],bolsa[j]]=[bolsa[j],bolsa[i]]}}
+  return FRASES[bolsa.pop()];
+}
+$('secBtn').onclick=e=>{
+  const s=$('secreto');s.textContent=siguienteFrase();s.classList.remove('nuevo');void s.offsetWidth;s.classList.add('nuevo');
+  const [x,y]=centro(e.currentTarget);explosion(x,y-20,['💖','✨','🩷'],8);
+};
+$('b6').onclick=()=>ir('s7');
+
+/* =========================================================
+   PANTALLA 7 + EASTER EGG: PASTEL EXPLOSIVO
+   ========================================================= */
+const pastel=$('pastel'); let toques=0, resetToques=null, pastelExplotado=false, apagado=false;
+function tocarPastel(){
+  if(pastelExplotado)return;
+  toques++;clearTimeout(resetToques);resetToques=setTimeout(()=>toques=0,3000);
+  const [x,y]=centro(pastel);
+  if(toques>CLICS_PASTEL){explotarPastel(x,y);return}
+  if(!apagado){
+    apagado=true;$('velas').classList.add('apagado');
+    confeti(x,y-60,100);explosion(x,y-60,['✨','⭐','💖'],14);
+    $('hint7').textContent='🎉 ¡Pide un deseo! 🎉';
+    aviso('🎉 ¡Pide un deseo! 🎉',2600);
+    setTimeout(()=>$('b7').classList.remove('oculto'),1200);
+  }else{confeti(x,y-60,18)}
+}
+pastel.onclick=tocarPastel;
+pastel.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tocarPastel()}};
+async function explotarPastel(x,y){
+  pastelExplotado=true;toques=0;
+  try{const b=new Audio('boom.mp3');b.play().catch(()=>{})}catch(e){}
+  pastel.classList.add('boom');
+  confeti(x,y,120);explosion(x,y,['🧁','🍰','🍓','🍒','❤️','🎂','🍬'],40);
+  for(let i=0;i<30;i++)add({x,y,vx:rnd(-9,9),vy:rnd(-10,2),g:.18,life:90,max:90,size:rnd(4,9),forma:'dot',color:['#ff9fbf','#ffd6e7','#fff','#c7a8ec'][i%4]});
+  aviso('😂 ¡Te emocionaste demasiado! Ahora toca preparar otro pastel. 🎂❤️',3000);
+  await esperar(3000);
+  $('velas').classList.remove('apagado');apagado=false;
+  pastel.classList.remove('boom');pastel.classList.add('vuelve');
+  $('hint7').textContent='Toca el pastel para apagar las velitas';
+  $('b7').classList.add('oculto');
+  setTimeout(()=>pastel.classList.remove('vuelve'),950);
+  pastelExplotado=false;
+}
+$('b7').onclick=()=>ir('s8');
+
+/* =========================================================
+   FINAL Y SORPRESA
+   ========================================================= */
+$('b8').onclick=()=>ir('s9');
+$('b9').onclick=()=>ir('s1');
+</script>
+</body>
+</html>
